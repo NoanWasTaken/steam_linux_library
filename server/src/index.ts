@@ -17,6 +17,24 @@ const rateLimitMap = new Map<string, { count: number; resetAt: number }>();
 const RATE_LIMIT = 15;
 const RATE_WINDOW_MS = 60_000;
 
+async function fetchWithRetry(
+  url: string,
+  retries = 3,
+): Promise<Response | null> {
+  for (let attempt = 0; attempt < retries; attempt++) {
+    try {
+      return await fetch(url);
+    } catch {
+      if (attempt < retries - 1) {
+        const delay = 200 * Math.pow(2, attempt);
+        console.log(`retry ${url} in ${delay}ms (attempt ${attempt + 1}/${retries})`);
+        await new Promise((r) => setTimeout(r, delay));
+      }
+    }
+  }
+  return null;
+}
+
 function rateLimit(ip: string): boolean {
   const now = Date.now();
   const entry = rateLimitMap.get(ip);
@@ -30,6 +48,14 @@ function rateLimit(ip: string): boolean {
   entry.count++;
   return true;
 }
+
+app.onError((err, c) => {
+  console.error("Unhandled error:", err);
+  return c.json(
+    { error: "Internal server error. Please try again later." },
+    500,
+  );
+});
 
 export default {
   port: 3001,
@@ -102,10 +128,14 @@ app.get("/api/v1/getSteamGames", async (c) => {
     const protondbResults = await Promise.all(
       batch.map(async (game: any) => {
         const t = Date.now();
-        const res = await fetch(
+        const res = await fetchWithRetry(
           `https://www.protondb.com/api/v1/reports/summaries/${game.appid}.json`,
         );
         const elapsed = Date.now() - t;
+        if (!res) {
+          console.log(`protondb network_error ${game.appid} ${game.name} ${elapsed}ms`);
+          return null;
+        }
         if (!res.ok) {
           console.log(`protondb ${res.status} ${game.appid} ${game.name} ${elapsed}ms`);
           return null;
@@ -124,10 +154,14 @@ app.get("/api/v1/getSteamGames", async (c) => {
     const appdetailsResults = await Promise.all(
       batch.map(async (game: any) => {
         const t = Date.now();
-        const res = await fetch(
+        const res = await fetchWithRetry(
           `https://www.protondb.com/proxy/steam/api/appdetails/?appids=${game.appid}`,
         );
         const elapsed = Date.now() - t;
+        if (!res) {
+          console.log(`appdetails network_error ${game.appid} ${game.name} ${elapsed}ms`);
+          return { appid: game.appid, isNative: null };
+        }
         if (!res.ok) {
           console.log(`appdetails ${res.status} ${game.appid} ${game.name} ${elapsed}ms`);
           return { appid: game.appid, isNative: null };

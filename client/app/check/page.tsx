@@ -105,6 +105,7 @@ export default function Check() {
     frameId = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frameId);
   }, [games, playableGamesPercentage]);
+
   return (
     <div className="mx-auto flex min-h-[calc(100vh-5rem)] max-w-6xl flex-col px-4 py-8">
       <Header current="check" />
@@ -121,13 +122,13 @@ export default function Check() {
               placeholder="Steam ID or username (if set)"
               value={steamId}
               onChange={(e) => setSteamId(e.target.value)}
-              className="flex-1 border border-muted bg-white px-4 py-2 text-sm text-ink outline-none transition focus:border-celadon focus:ring-2 focus:ring-celadon"
+              className="flex-1 border border-stormy bg-white px-4 py-2 text-sm text-ink outline-none transition focus:border-harvest focus:ring-2 focus:ring-harvest"
             />
             <button
               type="button"
               onClick={() => getSteamGames(steamId)}
               disabled={loader}
-              className="border-2 border-pine bg-celadon px-5 py-2 text-sm font-medium text-ink transition hover:bg-pine hover:text-alice active:scale-95 disabled:opacity-50"
+              className="border-2 border-harvest bg-papaya px-5 py-2 text-sm font-medium text-ink transition hover:bg-harvest hover:text-papaya active:scale-95 disabled:opacity-50"
             >
               {loader ? "Loading..." : "Search"}
             </button>
@@ -137,7 +138,7 @@ export default function Check() {
               href="https://store.steampowered.com/account/"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-xs text-muted underline underline-offset-2 hover:text-celadon"
+              className="text-xs text-stormy underline underline-offset-2 hover:text-harvest"
             >
               Get my Steam ID
             </a>
@@ -145,7 +146,7 @@ export default function Check() {
               href="https://help.steampowered.com/en/faqs/view/2816-BE67-5B69-0FEC"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-xs text-muted underline underline-offset-2 hover:text-celadon"
+              className="text-xs text-stormy underline underline-offset-2 hover:text-harvest"
             >
               Where is my Steam ID?
             </a>
@@ -159,7 +160,7 @@ export default function Check() {
 
           {loader && (
             <div className="flex justify-center py-20">
-              <div className="h-8 w-8 animate-spin border-4 border-muted border-t-celadon" />
+              <div className="h-8 w-8 animate-spin border-4 border-stormy border-t-harvest" />
             </div>
           )}
         </div>
@@ -167,7 +168,7 @@ export default function Check() {
         {games.length > 0 && (
           <div className="mt-8 w-full">
             <section className="mb-8 text-center">
-              <h2 className="text-lg font-medium text-muted">
+              <h2 className="text-lg font-medium text-stormy">
                 Linux compatibility
               </h2>
               <p
@@ -181,7 +182,7 @@ export default function Check() {
               >
                 <span ref={pctRef} />
               </p>
-              <p className="mt-1 text-sm text-muted">
+              <p className="mt-1 text-sm text-stormy">
                 of {gamesCount} game{gamesCount !== 1 ? "s" : ""} are playable
                 on Linux
               </p>
@@ -194,7 +195,7 @@ export default function Check() {
                   placeholder="Search your games..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full border border-muted bg-white px-4 py-2 text-sm text-ink outline-none transition focus:border-celadon focus:ring-2 focus:ring-celadon"
+                  className="w-full border border-stormy bg-white px-4 py-2 text-sm text-ink outline-none transition focus:border-papaya focus:ring-2 focus:ring-papaya"
                 />
               </div>
 
@@ -204,8 +205,8 @@ export default function Check() {
                   onClick={() => setActiveTiers(new Set())}
                   className={`px-3 py-1 text-xs font-semibold border-2 transition ${
                     activeTiers.size === 0
-                      ? "border-ink bg-ink text-alice"
-                      : "border-muted bg-white text-ink hover:border-ink"
+                      ? "border-ink bg-ink text-papaya"
+                      : "border-stormy bg-white text-ink hover:border-ink"
                   }`}
                 >
                   All
@@ -217,8 +218,8 @@ export default function Check() {
                     onClick={() => toggleTier(tier)}
                     className={`px-3 py-1 text-xs font-semibold border-2 transition ${
                       activeTiers.has(tier)
-                        ? "border-ink bg-ink text-alice"
-                        : "border-muted bg-white text-ink hover:border-ink"
+                        ? "border-ink bg-ink text-papaya"
+                        : "border-stormy bg-white text-ink hover:border-ink"
                     }`}
                   >
                     {tier.charAt(0).toUpperCase() + tier.slice(1)}
@@ -227,7 +228,7 @@ export default function Check() {
               </div>
             </div>
 
-            <p className="mb-4 text-center text-xs text-muted">
+            <p className="mb-4 text-center text-xs text-stormy">
               Showing {filteredGames.length} of {gamesCount} game
               {gamesCount !== 1 ? "s" : ""}
             </p>
@@ -239,7 +240,7 @@ export default function Check() {
             </div>
 
             {filteredGames.length === 0 && (
-              <p className="py-16 text-center text-sm text-muted">
+              <p className="py-16 text-center text-sm text-stormy">
                 No games match your filters.
               </p>
             )}
@@ -247,14 +248,14 @@ export default function Check() {
         )}
       </div>
 
-      <footer className="mt-auto border-t-2 border-muted/30 py-6 text-center">
-        <p className="text-xs font-medium uppercase tracking-widest text-muted">
+      <footer className="mt-auto border-t-2 border-stormy/30 py-6 text-center">
+        <p className="text-xs font-medium uppercase tracking-widest text-stormy">
           Based on{" "}
           <a
             href="https://steamcommunity.com/dev"
             target="_blank"
             rel="noopener noreferrer"
-            className="underline underline-offset-2 hover:text-celadon"
+            className="underline underline-offset-2 hover:text-harvest"
           >
             Steam Web API
           </a>{" "}
@@ -263,7 +264,7 @@ export default function Check() {
             href="https://www.protondb.com/"
             target="_blank"
             rel="noopener noreferrer"
-            className="underline underline-offset-2 hover:text-celadon"
+            className="underline underline-offset-2 hover:text-harvest"
           >
             ProtonDB
           </a>

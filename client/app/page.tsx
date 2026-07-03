@@ -1,6 +1,23 @@
-import React from "react";
+import type { Metadata } from "next";
 import Header from "./[_components]/header";
 import DistroGrid from "./[_components]/distroGrid";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+  title: "PIVOT — Should you switch to Linux for gaming?",
+  description:
+    "Why Windows is a problem for gaming and why Linux is a great alternative. Check your Steam library\u2019s compatibility before making the switch.",
+  openGraph: {
+    title: "PIVOT — Should you switch to Linux for gaming?",
+    description:
+      "Why Windows is a problem for gaming and why Linux is a great alternative. Check your Steam library\u2019s compatibility before making the switch.",
+  },
+  twitter: {
+    title: "PIVOT — Should you switch to Linux for gaming?",
+    description:
+      "Why Windows is a problem for gaming and why Linux is a great alternative. Check your Steam library\u2019s compatibility before making the switch.",
+  },
+};
 
 export default function Home() {
   return (
@@ -9,6 +26,9 @@ export default function Home() {
 
       <div className="mx-auto max-w-3xl py-6">
         <section className="mb-14">
+          <h1 className="mb-6 text-3xl font-bold text-ink">
+            Should you switch to Linux for gaming?
+          </h1>
           <h2 className="mb-4 text-2xl font-bold text-ink">
             Why Windows is a problem
           </h2>

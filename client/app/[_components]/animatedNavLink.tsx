@@ -44,7 +44,7 @@ export default function AnimatedNavLink({
       onMouseEnter={handleEnter}
       onMouseLeave={handleLeave}
       className={`relative pb-0.5 text-sm font-medium ${
-        isActive ? "text-ink" : "text-muted"
+        isActive ? "text-ink" : "text-stormy"
       }`}
     >
       {label}

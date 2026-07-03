@@ -15,7 +15,7 @@ const badgeStyles: Record<string, string> = {
   platinum: "bg-celadon text-ink",
   gold: "bg-gold text-ink",
   silver: "bg-silver text-ink",
-  bronze: "bg-bronze text-alice",
+  bronze: "bg-bronze text-papaya",
   borked: "bg-red-500 text-white",
 };
 
@@ -37,8 +37,8 @@ function TierBadge({
   }
 
   const cls = tier
-    ? (badgeStyles[tier] ?? "bg-muted text-alice")
-    : "bg-muted text-alice";
+    ? (badgeStyles[tier] ?? "bg-stormy text-papaya")
+    : "bg-stormy text-papaya";
 
   return (
     <span className={`px-2 py-0.5 text-xs font-semibold ${cls}`}>
@@ -55,12 +55,12 @@ export default function Game({ game }: { game: GameData }) {
       href={`https://www.protondb.com/app/${game.appid}`}
       target="_blank"
       rel="noopener noreferrer"
-      className="block border-2 border-muted bg-white"
+      className="block border-2 border-stormy bg-white"
     >
-      <div className="relative aspect-460/215 bg-alice">
+      <div className="relative aspect-460/215 bg-papaya">
         {imgError ? (
-          <div className="flex h-full items-center justify-center bg-muted/20">
-            <span className="text-3xl font-bold tracking-tight text-muted">
+          <div className="flex h-full items-center justify-center bg-stormy/20">
+            <span className="text-3xl font-bold tracking-tight text-stormy">
               {game.name.charAt(0).toUpperCase()}
             </span>
           </div>
@@ -75,7 +75,7 @@ export default function Game({ game }: { game: GameData }) {
           />
         )}
       </div>
-      <div className="space-y-1.5 border-t-2 border-muted p-3">
+      <div className="space-y-1.5 border-t-2 border-stormy p-3">
         <h3 className="truncate text-sm font-semibold text-ink">{game.name}</h3>
         <div className="flex items-center gap-2">
           <TierBadge tier={game.tier} isNative={game.isNative} />
