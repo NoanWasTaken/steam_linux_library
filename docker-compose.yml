@@ -9,6 +9,9 @@ services:
       PORT: 3001
       STEAM_API_KEY: ${STEAM_API_KEY}
       CORS_ORIGIN: ${CORS_ORIGIN}
+      DB_PATH: /app/data/cache.sqlite
+    volumes:
+      - pivot-cache:/app/data
 
   web:
     build:
@@ -23,6 +26,9 @@ services:
       - api
     environment:
       PORT: 3000
+
+volumes:
+  pivot-cache:
 
 networks:
   web:

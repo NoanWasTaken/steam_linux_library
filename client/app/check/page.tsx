@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import { useState, useRef, useEffect } from "react";
 import Game, { type GameData } from "../[_components]/game";
 import Header from "../[_components]/header";
 const api_url = process.env.NEXT_PUBLIC_SERVER_URL;
@@ -16,12 +16,12 @@ const TIERS = [
 type Tier = (typeof TIERS)[number];
 
 export default function Check() {
-  const [steamId, setSteamId] = React.useState("");
-  const [games, setGames] = React.useState<GameData[]>([]);
-  const [loader, setLoader] = React.useState(false);
-  const [searchQuery, setSearchQuery] = React.useState("");
-  const [activeTiers, setActiveTiers] = React.useState<Set<Tier>>(new Set());
-  const [error, setError] = React.useState("");
+  const [steamId, setSteamId] = useState("");
+  const [games, setGames] = useState<GameData[]>([]);
+  const [loader, setLoader] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [activeTiers, setActiveTiers] = useState<Set<Tier>>(new Set());
+  const [error, setError] = useState("");
 
   const gamesCount = games.length;
   let playableGamesPercentage = 0;
@@ -85,8 +85,8 @@ export default function Check() {
   };
 
   const hasContent = games.length > 0 || loader || error;
-  const pctRef = React.useRef<HTMLSpanElement>(null);
-  React.useEffect(() => {
+  const pctRef = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
     if (games.length === 0 || !pctRef.current) return;
     pctRef.current.textContent = "0.0%";
     const from = 0;

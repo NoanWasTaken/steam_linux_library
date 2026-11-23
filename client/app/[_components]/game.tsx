@@ -1,5 +1,5 @@
 "use client";
-import React from "react";
+import { useState } from "react";
 import Image from "next/image";
 
 export type GameData = {
@@ -48,7 +48,7 @@ function TierBadge({
 }
 
 export default function Game({ game }: { game: GameData }) {
-  const [imgError, setImgError] = React.useState(false);
+  const [imgError, setImgError] = useState(false);
 
   return (
     <a
